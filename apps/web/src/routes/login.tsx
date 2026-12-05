@@ -1,12 +1,25 @@
-import {Card, CardContent, CardDescription, CardHeader, CardTitle,} from "@attend-ease/ui/components/card";
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@attend-ease/ui/components/field";
+/** biome-ignore-all lint/performance/noJsxPropsBind: <s> */
+import { Button, buttonVariants } from "@attend-ease/ui/components/button";
+import {
+	Card,
+	CardContent,
+	CardDescription,
+	CardHeader,
+	CardTitle,
+} from "@attend-ease/ui/components/card";
+import {
+	Field,
+	FieldDescription,
+	FieldError,
+	FieldGroup,
+	FieldLabel,
+} from "@attend-ease/ui/components/field";
 import { Input } from "@attend-ease/ui/components/input";
 import { useForm } from "@tanstack/react-form";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import z from "zod";
-import { authClient } from "@/lib/auth-client"
-import { Button, buttonVariants } from "@attend-ease/ui/components/button";
+import { authClient } from "@/lib/auth-client";
 
 const formSchema = z.object({
 	email: z.email({ error: "Please input a valid email address" }),
@@ -30,7 +43,16 @@ function RouteComponent() {
 			toast.promise(authClient.signIn.email(value), {
 				loading: "Signing you in...",
 				error: "Failed to sign you in",
-				success: "Welcome back",
+				success: (res) => {
+					if (res.error) {
+						return {
+							message: "Failed to sign you in",
+							description: res.error.message,
+							type: "error" as const,
+						};
+					}
+					return { message: "Failed to sign you in" };
+				},
 			});
 		},
 	});
@@ -52,57 +74,80 @@ function RouteComponent() {
 						}}
 					>
 						<FieldGroup>
-                            <form.Field name="email">
-							{(field) => {
-								const isInvalid =
-									field.state.meta.isTouched && !field.state.meta.isValid;
-								return (
-									<Field data-invalid={isInvalid}>
-										<FieldLabel htmlFor={field.name}>Email</FieldLabel>
-										<Input
-											aria-invalid={isInvalid}
-											autoComplete="email"
-											onBlur={field.handleBlur}
-											onChange={(e) => field.handleChange(e.target.value)}
-											placeholder="work@example.com"
-											type="email"
-										/>
-                                        {isInvalid && <FieldError errors={field.state.meta.errors} />}
-									</Field>
-								);
-							}}
-						</form.Field>
-                         <form.Field name="password">
-							{(field) => {
-								const isInvalid =
-									field.state.meta.isTouched && !field.state.meta.isValid;
-								return (
-									<Field data-invalid={isInvalid}>
-										<FieldLabel htmlFor={field.name} className="flex items-center justify-between">
-                                            <span>Password</span>
-                                            <Link className={buttonVariants({variant: 'link'})} to="/">Forgot your password?</Link>
-                                        </FieldLabel>
-										<Input
-											aria-invalid={isInvalid}
-											autoComplete="new-password"
-											onBlur={field.handleBlur}
-											onChange={(e) => field.handleChange(e.target.value)}
-											placeholder="Shh..."
-											type="password"
-										/>
-                                        {isInvalid && <FieldError errors={field.state.meta.errors} />}
-									</Field>
-								);
-							}}
-						</form.Field>
-                        <FieldGroup>
-                        <form.Subscribe selector={state => state.isSubmitting}>
-                            {s => <Button type="submit" className={'w-full'} disabled={s}>Log in</Button>}
-                        </form.Subscribe>
-                        <Button variant={'outline'} className={'w-full'}>Log in with Google</Button>
-                        </FieldGroup>
-                        <FieldDescription className="text-center">Don't have an account? <Link to="/signup" className='underline underline-offset-4'>Sign up</Link></FieldDescription>
-                        </FieldGroup>
+							<form.Field name="email">
+								{(field) => {
+									const isInvalid =
+										field.state.meta.isTouched && !field.state.meta.isValid;
+									return (
+										<Field data-invalid={isInvalid}>
+											<FieldLabel htmlFor={field.name}>Email</FieldLabel>
+											<Input
+												aria-invalid={isInvalid}
+												autoComplete="email"
+												onBlur={field.handleBlur}
+												onChange={(e) => field.handleChange(e.target.value)}
+												placeholder="work@example.com"
+												type="email"
+											/>
+											{isInvalid ? (
+												<FieldError errors={field.state.meta.errors} />
+											) : null}
+										</Field>
+									);
+								}}
+							</form.Field>
+							<form.Field name="password">
+								{(field) => {
+									const isInvalid =
+										field.state.meta.isTouched && !field.state.meta.isValid;
+									return (
+										<Field data-invalid={isInvalid}>
+											<FieldLabel
+												className="flex items-center justify-between"
+												htmlFor={field.name}
+											>
+												<span>Password</span>
+												<Link
+													className={buttonVariants({ variant: "link" })}
+													to="/"
+												>
+													Forgot your password?
+												</Link>
+											</FieldLabel>
+											<Input
+												aria-invalid={isInvalid}
+												autoComplete="new-password"
+												onBlur={field.handleBlur}
+												onChange={(e) => field.handleChange(e.target.value)}
+												placeholder="Shh..."
+												type="password"
+											/>
+											{isInvalid ? (
+												<FieldError errors={field.state.meta.errors} />
+											) : null}
+										</Field>
+									);
+								}}
+							</form.Field>
+							<FieldGroup>
+								<form.Subscribe selector={(state) => state.isSubmitting}>
+									{(s) => (
+										<Button className={"w-full"} disabled={s} type="submit">
+											Log in
+										</Button>
+									)}
+								</form.Subscribe>
+								<Button className={"w-full"} variant={"outline"}>
+									Log in with Google
+								</Button>
+							</FieldGroup>
+							<FieldDescription className="text-center">
+								Don't have an account?{" "}
+								<Link className="underline underline-offset-4" to="/signup">
+									Sign up
+								</Link>
+							</FieldDescription>
+						</FieldGroup>
 					</form>
 				</CardContent>
 			</Card>

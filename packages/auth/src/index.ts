@@ -2,12 +2,13 @@ import type { Database } from "@attend-ease/db";
 import * as schema from "@attend-ease/db/schema/auth";
 import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
 import { betterAuth } from "better-auth";
+import { admin } from "better-auth/plugins";
 
-export type AuthConfig = {
-	BETTER_AUTH_URL: string;
+export interface AuthConfig {
 	BETTER_AUTH_SECRET: string;
+	BETTER_AUTH_URL: string;
 	CORS_ORIGIN: string;
-};
+}
 
 export function createAuth(
 	env: AuthConfig,
@@ -30,7 +31,7 @@ export function createAuth(
 				httpOnly: true,
 			},
 		},
-		plugins: [],
+		plugins: [admin()],
 	});
 }
 

@@ -1,5 +1,6 @@
 import * as Alchemy from "alchemy";
 import * as Cloudflare from "alchemy/Cloudflare";
+import * as State from "alchemy/State";
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 import "varlock/auto-load";
@@ -30,7 +31,10 @@ export default Alchemy.Stack(
 	"attend-ease",
 	{
 		providers: Cloudflare.providers(),
-		state: Cloudflare.state(),
+		state:
+			process.env.ALCHEMY_DEV === "true"
+				? State.localState()
+				: Cloudflare.state(),
 	},
 	Effect.gen(function* () {
 		const serverWorker = yield* server;
