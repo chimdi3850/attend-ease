@@ -6,7 +6,7 @@
     "check-types": "tsc --noEmit",
     "deploy": "alchemy deploy",
     "destroy": "alchemy destroy",
-    "dev": "alchemy dev"
+    "dev": "ALCHEMY_LOCAL_STATE=1 alchemy dev"
   },
   "dependencies": {
     "zod": "catalog:"

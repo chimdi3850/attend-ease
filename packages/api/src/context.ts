@@ -1,7 +1,7 @@
 import type { Session } from "@attend-ease/auth";
 import type { Database } from "@attend-ease/db";
 
-export type Context = {
-	session: Session | null;
+export interface Context {
 	db: Database;
-};
+	session: Session | null;
+}

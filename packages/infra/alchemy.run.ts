@@ -30,7 +30,10 @@ export default Alchemy.Stack(
 	"attend-ease",
 	{
 		providers: Cloudflare.providers(),
-		state: Cloudflare.state(),
+		state:
+			process.env.ALCHEMY_LOCAL_STATE === "1"
+				? Alchemy.localState()
+				: Cloudflare.state(),
 	},
 	Effect.gen(function* () {
 		const serverWorker = yield* server;
