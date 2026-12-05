@@ -58,100 +58,98 @@ function RouteComponent() {
 		},
 	});
 	return (
-		<div className="flex h-screen flex-col items-center justify-center">
-			<Card className="w-full max-w-md">
-				<CardHeader>
-					<CardTitle>Log in to your account</CardTitle>
-					<CardDescription>
-						Enter your email below to log in to your account
-					</CardDescription>
-				</CardHeader>
-				<CardContent>
-					<form
-						className="w-full"
-						onSubmit={(e) => {
-							e.preventDefault();
-							form.handleSubmit();
-						}}
-					>
-						<FieldGroup>
-							<form.Field name="email">
-								{(field) => {
-									const isInvalid =
-										field.state.meta.isTouched && !field.state.meta.isValid;
-									return (
-										<Field data-invalid={isInvalid}>
-											<FieldLabel htmlFor={field.name}>Email</FieldLabel>
-											<Input
-												aria-invalid={isInvalid}
-												autoComplete="email"
-												onBlur={field.handleBlur}
-												onChange={(e) => field.handleChange(e.target.value)}
-												placeholder="work@example.com"
-												type="email"
-											/>
-											{isInvalid ? (
-												<FieldError errors={field.state.meta.errors} />
-											) : null}
-										</Field>
-									);
-								}}
-							</form.Field>
-							<form.Field name="password">
-								{(field) => {
-									const isInvalid =
-										field.state.meta.isTouched && !field.state.meta.isValid;
-									return (
-										<Field data-invalid={isInvalid}>
-											<FieldLabel
-												className="flex items-center justify-between"
-												htmlFor={field.name}
+		<Card className="w-full max-w-md">
+			<CardHeader>
+				<CardTitle>Log in to your account</CardTitle>
+				<CardDescription>
+					Enter your email below to log in to your account
+				</CardDescription>
+			</CardHeader>
+			<CardContent>
+				<form
+					className="w-full"
+					onSubmit={(e) => {
+						e.preventDefault();
+						form.handleSubmit();
+					}}
+				>
+					<FieldGroup>
+						<form.Field name="email">
+							{(field) => {
+								const isInvalid =
+									field.state.meta.isTouched && !field.state.meta.isValid;
+								return (
+									<Field data-invalid={isInvalid}>
+										<FieldLabel htmlFor={field.name}>Email</FieldLabel>
+										<Input
+											aria-invalid={isInvalid}
+											autoComplete="email"
+											onBlur={field.handleBlur}
+											onChange={(e) => field.handleChange(e.target.value)}
+											placeholder="work@example.com"
+											type="email"
+										/>
+										{isInvalid ? (
+											<FieldError errors={field.state.meta.errors} />
+										) : null}
+									</Field>
+								);
+							}}
+						</form.Field>
+						<form.Field name="password">
+							{(field) => {
+								const isInvalid =
+									field.state.meta.isTouched && !field.state.meta.isValid;
+								return (
+									<Field data-invalid={isInvalid}>
+										<FieldLabel
+											className="flex items-center justify-between"
+											htmlFor={field.name}
+										>
+											<span>Password</span>
+											<Link
+												className={buttonVariants({ variant: "link" })}
+												to="/"
 											>
-												<span>Password</span>
-												<Link
-													className={buttonVariants({ variant: "link" })}
-													to="/"
-												>
-													Forgot your password?
-												</Link>
-											</FieldLabel>
-											<Input
-												aria-invalid={isInvalid}
-												autoComplete="new-password"
-												onBlur={field.handleBlur}
-												onChange={(e) => field.handleChange(e.target.value)}
-												placeholder="Shh..."
-												type="password"
-											/>
-											{isInvalid ? (
-												<FieldError errors={field.state.meta.errors} />
-											) : null}
-										</Field>
-									);
-								}}
-							</form.Field>
-							<FieldGroup>
-								<form.Subscribe selector={(state) => state.isSubmitting}>
-									{(s) => (
-										<Button className={"w-full"} disabled={s} type="submit">
-											Log in
-										</Button>
-									)}
-								</form.Subscribe>
-								<Button className={"w-full"} variant={"outline"}>
-									Log in with Google
-								</Button>
-							</FieldGroup>
-							<FieldDescription className="text-center">
-								Don't have an account?{" "}
-								<Link className="underline underline-offset-4" to="/signup">
-									Sign up
-								</Link>
-							</FieldDescription>
+												Forgot your password?
+											</Link>
+										</FieldLabel>
+										<Input
+											aria-invalid={isInvalid}
+											autoComplete="new-password"
+											onBlur={field.handleBlur}
+											onChange={(e) => field.handleChange(e.target.value)}
+											placeholder="Shh..."
+											type="password"
+										/>
+										{isInvalid ? (
+											<FieldError errors={field.state.meta.errors} />
+										) : null}
+									</Field>
+								);
+							}}
+						</form.Field>
+						<FieldGroup>
+							<form.Subscribe selector={(state) => state.isSubmitting}>
+								{(s) => (
+									<Button className={"w-full"} disabled={s} type="submit">
+										Log in
+									</Button>
+								)}
+							</form.Subscribe>
+							<Button className={"w-full"} variant={"outline"}>
+								Log in with Google
+							</Button>
 						</FieldGroup>
-					</form>
-				</CardContent>
-			</Card>
-		</div>
+						<FieldDescription className="text-center">
+							Don't have an account?{" "}
+							<Link className="underline underline-offset-4" to="/signup">
+								Sign up
+							</Link>
+						</FieldDescription>
+					</FieldGroup>
+				</form>
+			</CardContent>
+		</Card>
 	);
 }

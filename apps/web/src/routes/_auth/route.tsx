@@ -5,5 +5,9 @@ export const Route = createFileRoute("/_auth")({
 });
 
 function RouteComponent() {
-	return <Outlet />;
+	return (
+		<div className="flex h-screen flex-col items-center justify-center">
+			<Outlet />
+		</div>
+	);
 }
