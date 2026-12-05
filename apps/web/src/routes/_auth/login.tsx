@@ -27,7 +27,7 @@ const formSchema = z.object({
 	password: z.string().min(8),
 });
 
-export const Route = createFileRoute("/login")({
+export const Route = createFileRoute("/_auth/login")({
 	component: RouteComponent,
 });
 

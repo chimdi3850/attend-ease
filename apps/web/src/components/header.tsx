@@ -3,10 +3,10 @@ import { Separator } from "@attend-ease/ui/components/separator";
 import { SidebarTrigger } from "@attend-ease/ui/components/sidebar";
 import { CalendarIcon, Bell } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger } from "@attend-ease/ui/components/tabs";
-import {authClient} from '@/lib/auth-client'
+import { authClient } from "@/lib/auth-client";
 
 export function Header() {
-	const {data} = authClient.useSession()
+	const { data } = authClient.useSession();
 	return (
 		<header className="flex h-16 items-center gap-2 border-b bg-background px-4">
 			<SidebarTrigger className="-ml-1" />
@@ -23,10 +23,11 @@ export function Header() {
 					</div>
 				</div>
 				<div className="flex flex-row gap-20" id="center p-20">
-					<CalendarIcon /><h4>Fall 2026/ Spring Semester</h4>
+					<CalendarIcon />
+					<h4>Fall 2026/ Spring Semester</h4>
 					<Tabs className="w-100" defaultValue="overview">
 						<TabsList className="rounded-3xl">
-							<TabsTrigger value="overview" >Admin</TabsTrigger>
+							<TabsTrigger value="overview">Admin</TabsTrigger>
 							<TabsTrigger value="analytics">Lecturer</TabsTrigger>
 							<TabsTrigger value="reports">Students</TabsTrigger>
 						</TabsList>

@@ -16,8 +16,16 @@ import {
 	FieldLabel,
 } from "@attend-ease/ui/components/field";
 import { Input } from "@attend-ease/ui/components/input";
+import {
+	InputGroup,
+	InputGroupAddon,
+	InputGroupButton,
+	InputGroupInput,
+} from "@attend-ease/ui/components/input-group";
 import { useForm } from "@tanstack/react-form";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Eye, EyeOff } from "lucide-react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
 import { authClient } from "@/lib/auth-client";
@@ -35,12 +43,14 @@ const formSchema = z
 		message: "Passwords don't match",
 		path: ["confirmPassword"],
 	});
-export const Route = createFileRoute("/signup")({
+export const Route = createFileRoute("/_auth/signup")({
 	component: RouteComponent,
 });
 
 function RouteComponent() {
-	const navigate = useNavigate();
+	const [showPassword, setShowPassword] = useState(false);
+	const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
 	const form = useForm({
 		defaultValues: {
 			email: "",
@@ -52,21 +62,26 @@ function RouteComponent() {
 			onSubmit: formSchema,
 		},
 		onSubmit: ({ value }) => {
-			toast.promise(authClient.signUp.email(value), {
-				loading: "Signing you up..",
-				error: "Failed to sign up",
-				success: (res) => {
-					if (res.error) {
-						return {
-							message: "Failed to sign up",
-							description: res.error.message,
-							type: "error" as const,
-						};
-					}
-					navigate({ to: "/" });
-					return { message: "Signup is Successful!!" };
-				},
-			});
+			toast.promise(
+				authClient.signUp.email({
+					...value,
+					callbackURL: `${window.location.origin}/welcome`,
+				}),
+				{
+					loading: "Signing you up..",
+					error: "Failed to sign up",
+					success: (res) => {
+						if (res.error) {
+							return {
+								message: "Failed to sign up",
+								description: res.error.message,
+								type: "error" as const,
+							};
+						}
+						return { message: "Signup is Successful!!" };
+					},
+				}
+			);
 		},
 	});
 	return (
@@ -82,7 +97,6 @@ function RouteComponent() {
 					<form
 						className="w-full"
 						onSubmit={(e) => {
-							console.log(form.getAllErrors());
 							e.preventDefault();
 							form.handleSubmit();
 						}}
@@ -150,18 +164,26 @@ function RouteComponent() {
 											>
 												<span>Password</span>
 											</FieldLabel>
-											<Input
-												aria-invalid={isInvalid}
-												autoComplete="new-password"
-												className="rounded-sm"
-												id={field.name}
-												onBlur={field.handleBlur}
-												onChange={(e) => field.handleChange(e.target.value)}
-												type="password"
-												value={field.state.value}
-											/>
+											<InputGroup>
+												<InputGroupInput
+													aria-invalid={isInvalid}
+													autoComplete="new-password"
+													id={field.name}
+													onBlur={field.handleBlur}
+													onChange={(e) => field.handleChange(e.target.value)}
+													type={showPassword ? "text" : "password"}
+													value={field.state.value}
+												/>
+												<InputGroupAddon align={"inline-end"}>
+													<InputGroupButton
+														onClick={() => setShowPassword(!showPassword)}
+													>
+														{showPassword ? <EyeOff /> : <Eye />}
+													</InputGroupButton>
+												</InputGroupAddon>
+											</InputGroup>
 											<FieldDescription>
-												Password musg be at least 8 characters.
+												Password message be at least 8 characters.
 											</FieldDescription>
 											{isInvalid ? (
 												<FieldError errors={field.state.meta.errors} />
@@ -182,16 +204,26 @@ function RouteComponent() {
 											>
 												<span>Confirm password</span>
 											</FieldLabel>
-											<Input
-												aria-invalid={isInvalid}
-												autoComplete="new-password"
-												className="rounded-sm"
-												id={field.name}
-												onBlur={field.handleBlur}
-												onChange={(e) => field.handleChange(e.target.value)}
-												type="password"
-												value={field.state.value}
-											/>
+											<InputGroup>
+												<InputGroupInput
+													aria-invalid={isInvalid}
+													autoComplete="new-password"
+													id={field.name}
+													onBlur={field.handleBlur}
+													onChange={(e) => field.handleChange(e.target.value)}
+													type={showConfirmPassword ? "text" : "password"}
+													value={field.state.value}
+												/>
+												<InputGroupAddon align={"inline-end"}>
+													<InputGroupButton
+														onClick={() =>
+															setShowConfirmPassword(!showConfirmPassword)
+														}
+													>
+														{showConfirmPassword ? <EyeOff /> : <Eye />}
+													</InputGroupButton>
+												</InputGroupAddon>
+											</InputGroup>
 											<FieldDescription>
 												Please confirm your password.
 											</FieldDescription>
