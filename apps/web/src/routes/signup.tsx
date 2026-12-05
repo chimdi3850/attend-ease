@@ -1,4 +1,5 @@
 /** biome-ignore-all lint/performance/noJsxPropsBind: <something> */
+
 import { Button } from "@attend-ease/ui/components/button";
 import {
 	Card,

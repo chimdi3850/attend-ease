@@ -32,8 +32,8 @@ export default Alchemy.Stack(
 	{
 		providers: Cloudflare.providers(),
 		state:
-			process.env.ALCHEMY_DEV === "true"
-				? State.localState()
+			process.env.ALCHEMY_LOCAL_STATE === "1"
+				? Alchemy.localState()
 				: Cloudflare.state(),
 	},
 	Effect.gen(function* () {
