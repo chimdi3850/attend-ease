@@ -2,9 +2,7 @@
   "version": "7",
   "dialect": "sqlite",
   "id": "ca2c7a6d-7fab-4c82-ba77-3c51524bd780",
-  "prevIds": [
-    "4b65d222-ab90-420c-892e-e9a28b40c1d9"
-  ],
+  "prevIds": ["4b65d222-ab90-420c-892e-e9a28b40c1d9"],
   "ddl": [
     {
       "name": "attendance",
@@ -1239,13 +1237,9 @@
       "table": "profile"
     },
     {
-      "columns": [
-        "session_id"
-      ],
+      "columns": ["session_id"],
       "tableTo": "class_session",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": false,
@@ -1254,13 +1248,9 @@
       "table": "attendance"
     },
     {
-      "columns": [
-        "student_id"
-      ],
+      "columns": ["student_id"],
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": false,
@@ -1269,13 +1259,9 @@
       "table": "attendance"
     },
     {
-      "columns": [
-        "qr_token_id"
-      ],
+      "columns": ["qr_token_id"],
       "tableTo": "qr_token",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "SET NULL",
       "nameExplicit": false,
@@ -1284,13 +1270,9 @@
       "table": "attendance"
     },
     {
-      "columns": [
-        "session_id"
-      ],
+      "columns": ["session_id"],
       "tableTo": "class_session",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": false,
@@ -1299,13 +1281,9 @@
       "table": "qr_token"
     },
     {
-      "columns": [
-        "user_id"
-      ],
+      "columns": ["user_id"],
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": false,
@@ -1314,13 +1292,9 @@
       "table": "account"
     },
     {
-      "columns": [
-        "user_id"
-      ],
+      "columns": ["user_id"],
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": false,
@@ -1329,13 +1303,9 @@
       "table": "session"
     },
     {
-      "columns": [
-        "lecturer_id"
-      ],
+      "columns": ["lecturer_id"],
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "RESTRICT",
       "nameExplicit": false,
@@ -1344,13 +1314,9 @@
       "table": "class_session"
     },
     {
-      "columns": [
-        "course_id"
-      ],
+      "columns": ["course_id"],
       "tableTo": "course",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "RESTRICT",
       "nameExplicit": false,
@@ -1359,13 +1325,9 @@
       "table": "class_session"
     },
     {
-      "columns": [
-        "university_id"
-      ],
+      "columns": ["university_id"],
       "tableTo": "university",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": false,
@@ -1374,13 +1336,9 @@
       "table": "course"
     },
     {
-      "columns": [
-        "department_id"
-      ],
+      "columns": ["department_id"],
       "tableTo": "department",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "SET NULL",
       "nameExplicit": false,
@@ -1389,13 +1347,9 @@
       "table": "course"
     },
     {
-      "columns": [
-        "created_by"
-      ],
+      "columns": ["created_by"],
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "SET NULL",
       "nameExplicit": false,
@@ -1404,13 +1358,9 @@
       "table": "course"
     },
     {
-      "columns": [
-        "faculty_id"
-      ],
+      "columns": ["faculty_id"],
       "tableTo": "faculty",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": false,
@@ -1419,13 +1369,9 @@
       "table": "department"
     },
     {
-      "columns": [
-        "university_id"
-      ],
+      "columns": ["university_id"],
       "tableTo": "university",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": false,
@@ -1434,13 +1380,9 @@
       "table": "faculty"
     },
     {
-      "columns": [
-        "university_id"
-      ],
+      "columns": ["university_id"],
       "tableTo": "university",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": false,
@@ -1449,13 +1391,9 @@
       "table": "attendance_policy"
     },
     {
-      "columns": [
-        "updated_by"
-      ],
+      "columns": ["updated_by"],
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "SET NULL",
       "nameExplicit": false,
@@ -1464,13 +1402,9 @@
       "table": "attendance_policy"
     },
     {
-      "columns": [
-        "user_id"
-      ],
+      "columns": ["user_id"],
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": false,
@@ -1479,13 +1413,9 @@
       "table": "profile"
     },
     {
-      "columns": [
-        "university_id"
-      ],
+      "columns": ["university_id"],
       "tableTo": "university",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "RESTRICT",
       "nameExplicit": false,
@@ -1494,13 +1424,9 @@
       "table": "profile"
     },
     {
-      "columns": [
-        "faculty_id"
-      ],
+      "columns": ["faculty_id"],
       "tableTo": "faculty",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "RESTRICT",
       "nameExplicit": false,
@@ -1509,13 +1435,9 @@
       "table": "profile"
     },
     {
-      "columns": [
-        "department_id"
-      ],
+      "columns": ["department_id"],
       "tableTo": "department",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "RESTRICT",
       "nameExplicit": false,
@@ -1524,117 +1446,91 @@
       "table": "profile"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "attendance_pk",
       "table": "attendance",
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "qr_token_pk",
       "table": "qr_token",
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "account_pk",
       "table": "account",
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "session_pk",
       "table": "session",
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "user_pk",
       "table": "user",
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "verification_pk",
       "table": "verification",
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "class_session_pk",
       "table": "class_session",
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "course_pk",
       "table": "course",
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "department_pk",
       "table": "department",
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "faculty_pk",
       "table": "faculty",
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "university_pk",
       "table": "university",
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "attendance_policy_pk",
       "table": "attendance_policy",
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "profile_pk",
       "table": "profile",
@@ -1851,101 +1747,77 @@
       "table": "profile"
     },
     {
-      "columns": [
-        "faculty_id",
-        "name"
-      ],
+      "columns": ["faculty_id", "name"],
       "nameExplicit": true,
       "name": "department_faculty_name_uq",
       "entityType": "uniques",
       "table": "department"
     },
     {
-      "columns": [
-        "university_id",
-        "name"
-      ],
+      "columns": ["university_id", "name"],
       "nameExplicit": true,
       "name": "faculty_university_name_uq",
       "entityType": "uniques",
       "table": "faculty"
     },
     {
-      "columns": [
-        "claim_secret"
-      ],
+      "columns": ["claim_secret"],
       "nameExplicit": false,
       "name": "attendance_claim_secret_unique",
       "entityType": "uniques",
       "table": "attendance"
     },
     {
-      "columns": [
-        "token"
-      ],
+      "columns": ["token"],
       "nameExplicit": false,
       "name": "qr_token_token_unique",
       "entityType": "uniques",
       "table": "qr_token"
     },
     {
-      "columns": [
-        "token"
-      ],
+      "columns": ["token"],
       "nameExplicit": false,
       "name": "session_token_unique",
       "entityType": "uniques",
       "table": "session"
     },
     {
-      "columns": [
-        "email"
-      ],
+      "columns": ["email"],
       "nameExplicit": false,
       "name": "user_email_unique",
       "entityType": "uniques",
       "table": "user"
     },
     {
-      "columns": [
-        "public_code"
-      ],
+      "columns": ["public_code"],
       "nameExplicit": false,
       "name": "class_session_public_code_unique",
       "entityType": "uniques",
       "table": "class_session"
     },
     {
-      "columns": [
-        "name"
-      ],
+      "columns": ["name"],
       "nameExplicit": false,
       "name": "university_name_unique",
       "entityType": "uniques",
       "table": "university"
     },
     {
-      "columns": [
-        "short_name"
-      ],
+      "columns": ["short_name"],
       "nameExplicit": false,
       "name": "university_short_name_unique",
       "entityType": "uniques",
       "table": "university"
     },
     {
-      "columns": [
-        "university_id"
-      ],
+      "columns": ["university_id"],
       "nameExplicit": false,
       "name": "attendance_policy_university_id_unique",
       "entityType": "uniques",
       "table": "attendance_policy"
     },
     {
-      "columns": [
-        "user_id"
-      ],
+      "columns": ["user_id"],
       "nameExplicit": false,
       "name": "profile_user_id_unique",
       "entityType": "uniques",

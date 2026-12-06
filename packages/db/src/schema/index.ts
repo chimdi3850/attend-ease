@@ -1,3 +1,5 @@
+/** biome-ignore-all lint/performance/noBarrelFile: <drizzle.config.ts requires a barrel file> */
+
 export * from "./app-relations";
 export * from "./attendance";
 export * from "./auth";
