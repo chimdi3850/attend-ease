@@ -17,4 +17,16 @@ const requireAuth = o.middleware(({ context, next }) => {
 	});
 });
 
+const requireAdmin = o.middleware(({context, next}) => {
+	if (context.session?.user.role !== "admin") {
+		throw new ORPCError("FORBIDDEN");
+	}
+	return next({
+		context: {
+			session: context.session,
+		},
+	});
+});
+
 export const protectedProcedure = publicProcedure.use(requireAuth);
+export const adminProcedure = protectedProcedure.use(requireAdmin);
