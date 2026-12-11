@@ -5,14 +5,17 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@attend-ease/ui/components/card";
-import { FieldGroup, FieldLabel, FieldError, Field } from "@attend-ease/ui/components/field";
+import {
+	Field,
+	FieldGroup,
+	FieldLabel,
+} from "@attend-ease/ui/components/field";
 import { useField, useForm } from "@tanstack/react-form";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { z } from "zod";
 import { orpc } from "@/utils/orpc";
-import {Combobox, ComboboxInput,ComboboxItem, ComboboxLabel, ComboboxEmpty, ComboboxList, ComboboxContent} from '@attend-ease/ui/components/combobox'
 
 const formSchema = z.object({
 	universityId: z.string(),
@@ -80,14 +83,15 @@ function RouteComponent() {
 					}}
 				>
 					<FieldGroup>
-						<form.Field name='universityId'>
-							{field => {
-								const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+						<form.Field name="universityId">
+							{(field) => {
+								const isInvalid =
+									field.state.meta.isTouched && !field.state.meta.isValid;
 								return (
 									<Field data-invalid={isInvalid}>
 										<FieldLabel htmlFor={field.name}>University</FieldLabel>
 									</Field>
-								)
+								);
 							}}
 						</form.Field>
 					</FieldGroup>

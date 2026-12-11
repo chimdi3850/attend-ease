@@ -20,16 +20,16 @@ export const userRouter = {
 			})
 		)
 		.handler(async ({ context, input }) => {
-			const profile = await createProfile(context.db, {
+			const { success } = await createProfile(context.db, {
 				...input,
 				userId: context.session.user.id,
 			});
-			if (!profile.success) {
+			if (!success) {
 				throw new ORPCError("INTERNAL_SERVER_ERROR", {
 					message: "Failed to create profile",
 				});
 			}
-			return { success: profile.success };
+			return { success };
 		}),
 	getUniversities: protectedProcedure.handler(
 		async ({ context }) => await getUniversities(context.db)

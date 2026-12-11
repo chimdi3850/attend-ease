@@ -1,6 +1,6 @@
 import type { RouterClient } from "@orpc/server";
-import { userRouter } from "./user";
 import { adminRouter } from "./admin";
+import { userRouter } from "./user";
 
 export const appRouter = {
 	user: userRouter,
